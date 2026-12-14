@@ -4,12 +4,12 @@
 
 FROM alpine:3.23@sha256:85fe1e81d6758c208f3e1eed4338a1997e19d4be002d4dd32d3100c9a8c010a0 AS source
 
-ADD https://github.com/AdguardTeam/AdGuardHome/archive/de7a99006a62098f05065b787ef2992b18891060.tar.gz /tmp/adguardhome-source.tar.gz
+ADD https://github.com/AdguardTeam/AdGuardHome/archive/ed8429bb214bb70fd692ca99726e0d54cf368148.tar.gz /tmp/adguardhome-source.tar.gz
 # Local source patches; a hunk that no longer applies fails the build.  Alpine's
 # busybox has no patch applet, so this throwaway stage installs GNU patch.
 COPY patches/ /tmp/patches/
 RUN apk add --no-cache patch \
-	&& echo 'e053460e811fb0e0b2ba1e1afc4ee08a15ee4c87c0d9d076afd3ecc846080e7f  /tmp/adguardhome-source.tar.gz' | sha256sum -c - \
+	&& echo '6ad7097310f47f28c5f703dcb0fd9ba0c97ea01ffebb9c1d2dcf9396b5f4807c  /tmp/adguardhome-source.tar.gz' | sha256sum -c - \
 	&& mkdir -p /src \
 	&& tar -xzf /tmp/adguardhome-source.tar.gz --strip-components=1 -C /src \
 	&& cd /src \
@@ -25,13 +25,13 @@ RUN test "$(sha256sum package-lock.json | awk '{print $1}')" = \
 	&& bun install --no-save \
 	&& bun run build-prod
 
-FROM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS builder
 
 ARG TARGETOS
 ARG TARGETARCH
 ARG TARGETVARIANT
-ARG X_CRYPTO_VERSION=v0.59.0
-ARG X_TEXT_VERSION=v0.44.0
+ARG X_CRYPTO_VERSION=v0.61.0
+ARG X_TEXT_VERSION=v0.45.0
 
 WORKDIR /src
 COPY --from=source /src /src
@@ -44,10 +44,10 @@ RUN set -eux; \
 	go mod edit -require="golang.org/x/crypto@${X_CRYPTO_VERSION}"; \
 	go mod edit -require="golang.org/x/text@${X_TEXT_VERSION}"; \
 	go mod download all; \
-	grep -F "golang.org/x/crypto ${X_CRYPTO_VERSION} h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=" go.sum; \
-	grep -F "golang.org/x/crypto ${X_CRYPTO_VERSION}/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=" go.sum; \
-	grep -F "golang.org/x/text ${X_TEXT_VERSION} h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=" go.sum; \
-	grep -F "golang.org/x/text ${X_TEXT_VERSION}/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=" go.sum; \
+	grep -F "golang.org/x/crypto ${X_CRYPTO_VERSION} h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=" go.sum; \
+	grep -F "golang.org/x/crypto ${X_CRYPTO_VERSION}/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=" go.sum; \
+	grep -F "golang.org/x/text ${X_TEXT_VERSION} h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=" go.sum; \
+	grep -F "golang.org/x/text ${X_TEXT_VERSION}/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=" go.sum; \
 	targetos="${TARGETOS:-linux}"; \
 	targetarch="${TARGETARCH:-amd64}"; \
 	targetvariant="${TARGETVARIANT:-}"; \
@@ -64,12 +64,12 @@ RUN set -eux; \
 	GOARM="$goarm" \
 	CGO_ENABLED=0 \
 	CHANNEL=beta \
-	VERSION=v0.0.0-dev.0+de7a990 \
-	REVISION=de7a99006a62098f05065b787ef2992b18891060 \
-	SOURCE_DATE_EPOCH=1795618706 \
+	VERSION=v0.0.0-dev.0+ed8429b \
+	REVISION=ed8429bb214bb70fd692ca99726e0d54cf368148 \
+	SOURCE_DATE_EPOCH=1797218694 \
 	OUT=/out/AdGuardHome \
 		sh ./scripts/make/go-build.sh; \
-	go version -m /out/AdGuardHome | grep -F 'go1.27.4'; \
+	go version -m /out/AdGuardHome | grep -F 'go1.27.5'; \
 	go version -m /out/AdGuardHome | awk -v expected="${X_CRYPTO_VERSION}" '$1 == "dep" && $2 == "golang.org/x/crypto" && $3 == expected { found = 1 } END { exit !found }'
 
 # Keep all official runtime metadata, ports, entrypoint, and administrative
@@ -77,11 +77,11 @@ RUN set -eux; \
 # source build, plus fixed OpenSSL packages.
 FROM adguard/adguardhome:edge@sha256:31e95c4d10bec79cfc595aa15dc44e27b5098a9cbf3499f0de0057e57b2e813d AS runtime
 
-ARG SOURCE_COMMIT=de7a99006a62098f05065b787ef2992b18891060
-ARG SOURCE_DATE_EPOCH=1795618706
-ARG VERSION=v0.0.0-dev.0+de7a990
+ARG SOURCE_COMMIT=ed8429bb214bb70fd692ca99726e0d54cf368148
+ARG SOURCE_DATE_EPOCH=1797218694
+ARG VERSION=v0.0.0-dev.0+ed8429b
 
-LABEL org.opencontainers.image.created="2026-11-27T00:00:00Z" \
+LABEL org.opencontainers.image.created="2026-12-14T00:00:00Z" \
 	org.opencontainers.image.revision="${SOURCE_COMMIT}" \
 	io.yusoofsh.upstream.revision="${SOURCE_COMMIT}" \
 	org.opencontainers.image.version="${VERSION}" \
