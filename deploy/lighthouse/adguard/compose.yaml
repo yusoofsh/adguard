@@ -1,45 +1,23 @@
 services:
   home:
-    image: ghcr.io/yusoofsh/adguardhome:2026.11.27-ys.1
+    image: ghcr.io/yusoofsh/adguardhome:2026.12.14-ys.1
     restart: always
     mem_limit: 768m
     memswap_limit: 896m
     pids_limit: 128
     healthcheck:
-      test: ["CMD-SHELL", "nslookup yusoofsh.id 127.0.0.1 >/dev/null 2>&1 && wget -q --spider http://localhost:80"]
+      test: ["CMD-SHELL", "nslookup yusoofsh.id 127.0.0.1 >/dev/null 2>&1 && wget -q --spider http://172.19.0.1:8081"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 30s
-    networks:
-      - caddy
+    network_mode: host
     cap_add:
       - NET_ADMIN
-    ports:
-    - 53:53/tcp
-    - 53:53/udp
-    - 853:853/tcp
     volumes:
       - ./conf:/opt/adguardhome/conf
       - ./tls:/opt/adguardhome/tls
       - work:/opt/adguardhome/work
-    labels:
-      caddy_0: adguard.yusoofsh.id
-      caddy_0.@doh.path: /dns-query /dns-query/*
-      caddy_0.@vpn.remote_ip: 100.100.0.0/16
-      caddy_0.route.0_crowdsec: ""
-      caddy_0.route.1_appsec: ""
-      caddy_0.route.2_reverse_proxy: "@doh {{upstreams 80}}"
-      caddy_0.route.3_reverse_proxy: "@vpn {{upstreams 80}}"
-      caddy_0.route.4_respond: "404"
-      caddy_1: "*.dns.yusoofsh.id"
-      caddy_1.@doh.path: /dns-query /dns-query/*
-      caddy_1.@vpn.remote_ip: 100.100.0.0/16
-      caddy_1.route.0_crowdsec: ""
-      caddy_1.route.1_appsec: ""
-      caddy_1.route.2_reverse_proxy: "@doh {{upstreams 80}}"
-      caddy_1.route.3_reverse_proxy: "@vpn {{upstreams 80}}"
-      caddy_1.route.4_respond: "404"
   cert:
     image: ghcr.io/yusoofsh/acme-lego-cron:2026.11.27-ys.1
     restart: always
@@ -60,17 +38,10 @@ services:
       - EMAIL_ADDRESS
       - PROVIDER=cloudflare
       - CLOUDFLARE_DNS_API_TOKEN
-      # The IP SAN lets AdGuard advertise DNS-over-TLS via DDR. Let's Encrypt
-      # issues IP certificates only on the 160-hour shortlived profile and only
-      # via HTTP-01, which Caddy relays from public TCP 80 to lego below.
-      - DOMAINS=dns.yusoofsh.id;*.dns.yusoofsh.id;43.157.242.223
+      # DNS-01 only: no HTTP-01 relay, no IP SAN, so public 80/443 stay closed.
+      - DOMAINS=dns.yusoofsh.id;*.dns.yusoofsh.id
       - DNS_TIMEOUT=300
-      - LEGO_ARGS=--dns.resolvers 1.1.1.1:53 --http --http.address :8402 --profile shortlived
-    labels:
-      caddy_0: "http://43.157.242.223, http://dns.yusoofsh.id"
-      caddy_0.@acme.path: /.well-known/acme-challenge/*
-      caddy_0.route.0_reverse_proxy: "@acme {{upstreams 8402}}"
-      caddy_0.route.1_redir: "https://{host}{uri} 308"
+      - LEGO_ARGS=--dns.resolvers 1.1.1.1:53
     volumes:
     - ./tls:/letsencrypt
     - ./hook.sh:/app/hook.sh:ro

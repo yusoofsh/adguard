@@ -11,9 +11,10 @@ publication to `ghcr.io/yusoofsh/adguardhome`.
 
 `deploy/lighthouse/adguard/compose.yaml` is a read-only snapshot of the live
 AdGuard deployment on `yusoofs-lighthouse`. It intentionally references the
-host's existing configuration, TLS directory, external Caddy network, and
-environment file. `deploy/lighthouse/adguard/hook.sh` reloads AdGuard Home
-after certificate renewal.
+host's existing configuration, TLS directory, and environment file, runs on
+the host network so DNS and DoT bind the public address, and leaves HTTP
+ingress to the `infra` Cloudflare Tunnel. `deploy/lighthouse/adguard/hook.sh`
+reloads AdGuard Home after certificate renewal.
 
 Runtime state, TLS material, and `.env` are not tracked. Copy
 `.env.example` to `.env` and provide the values through the host's secret
