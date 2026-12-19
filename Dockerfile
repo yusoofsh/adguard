@@ -2,7 +2,7 @@
 # Build the current upstream master source, including its frontend, with the
 # patched Go toolchain, then retain the official runtime hardening.
 
-FROM alpine:3.23@sha256:85fe1e81d6758c208f3e1eed4338a1997e19d4be002d4dd32d3100c9a8c010a0 AS source
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS source
 
 ADD https://github.com/AdguardTeam/AdGuardHome/archive/ed8429bb214bb70fd692ca99726e0d54cf368148.tar.gz /tmp/adguardhome-source.tar.gz
 # Local source patches; a hunk that no longer applies fails the build.  Alpine's
