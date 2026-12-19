@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "file": ".github/workflows/build.yml",
+      "rule": "excessive-permissions",
+      "fingerprint": "8ce3cfb847c8c38b",
+      "context": "1a583566828dd1d7",
+      "occurrence": 0,
+      "message": "\"packages: write\" is set at the workflow level: it lets the job publish and delete packages, and a job added later inherits it silently. set \"permissions: {}\" at the workflow level and grant \"packages: write\" on the job"
+    },
+    {
+      "file": ".github/workflows/build.yml",
+      "rule": "concurrency-cancels-release",
+      "fingerprint": "cb6cb09b27a54ade",
+      "context": "d6407fb74737eee6",
+      "occurrence": 0,
+      "message": "\"cancel-in-progress\" is enabled here (job \"publish\" runs \"docker push\" and the workflow runs for pushes to \"main\"), so a new run cancels a release or deployment which is still running and can leave it half done. set \"cancel-in-progress: false\" (or remove it) to let the running one finish first. keep the group per ref or tag so that unrelated releases do not wait for each other, and add \"queue: max\" when no release may be skipped (otherwise a newer pending run replaces an older pending one)"
+    },
+    {
+      "file": ".github/workflows/build.yml",
+      "rule": "unpinned-uses",
+      "fingerprint": "fdf9bd6accd57d90",
+      "context": "66014557d5054708",
+      "occurrence": 0,
+      "message": "action \"actions/checkout@v7\" must be pinned to a full-length commit SHA like \"{owner}/{repo}@{sha}\" because the \"unpinned-uses\" rule is enabled"
+    },
+    {
+      "file": ".github/workflows/build.yml",
+      "rule": "unpinned-uses",
+      "fingerprint": "9097551b8075f4c4",
+      "context": "4fcd905bde515a58",
+      "occurrence": 0,
+      "message": "action \"docker/setup-buildx-action@v4\" must be pinned to a full-length commit SHA like \"{owner}/{repo}@{sha}\" because the \"unpinned-uses\" rule is enabled"
+    },
+    {
+      "file": ".github/workflows/build.yml",
+      "rule": "unpinned-uses",
+      "fingerprint": "83e50c7bb2252ac3",
+      "context": "d25ea173da5270ee",
+      "occurrence": 0,
+      "message": "action \"docker/build-push-action@v7\" must be pinned to a full-length commit SHA like \"{owner}/{repo}@{sha}\" because the \"unpinned-uses\" rule is enabled"
+    },
+    {
+      "file": ".github/workflows/build.yml",
+      "rule": "unpinned-uses",
+      "fingerprint": "1cb195cf6fdc943b",
+      "context": "a139c8ce55535147",
+      "occurrence": 0,
+      "message": "action \"docker/login-action@v4\" must be pinned to a full-length commit SHA like \"{owner}/{repo}@{sha}\" because the \"unpinned-uses\" rule is enabled"
+    },
+    {
+      "file": ".github/workflows/release.yml",
+      "rule": "concurrency-limits",
+      "fingerprint": "312ac635e9911383",
+      "context": "081b2e27040f94d3",
+      "occurrence": 0,
+      "message": "workflow has no \"concurrency:\", so every run of it executes at the same time even when a newer run is started while one is running (it runs for pushed tags). add a top-level \"concurrency:\" with a \"group:\" and \"cancel-in-progress: false\", so that a new run waits for the running release or deployment to finish instead of cancelling it. a newer run that is waiting replaces an older one that is waiting, so add \"queue: max\" when no release may be skipped"
+    },
+    {
+      "file": ".github/workflows/release.yml",
+      "rule": "excessive-permissions",
+      "fingerprint": "8ce3cfb847c8c38b",
+      "context": "1a583566828dd1d7",
+      "occurrence": 0,
+      "message": "\"packages: write\" is set at the workflow level: it lets the job publish and delete packages, and a job added later inherits it silently. set \"permissions: {}\" at the workflow level and grant \"packages: write\" on the job"
+    },
+    {
+      "file": ".github/workflows/release.yml",
+      "rule": "unpinned-uses",
+      "fingerprint": "c97e7ec4ca9227a3",
+      "context": "6ba1eac62cb3eb4a",
+      "occurrence": 0,
+      "message": "action \"actions/checkout@v7\" must be pinned to a full-length commit SHA like \"{owner}/{repo}@{sha}\" because the \"unpinned-uses\" rule is enabled"
+    }
+  ]
+}
