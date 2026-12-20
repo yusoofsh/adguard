@@ -1,0 +1,17 @@
+diff --git a/internal/aghtls/defaultmanager.go b/internal/aghtls/defaultmanager.go
+index c519cd7..bbe1246 100644
+--- a/internal/aghtls/defaultmanager.go
++++ b/internal/aghtls/defaultmanager.go
+@@ -732,10 +732,10 @@ func parseCertChain(
+ 	logger.InfoContext(ctx, "parsing multiple pem certificates", "num", len(parsedCerts))
+ 
+ 	if !CertificateHasIP(parsedCerts[0]) {
+-		err = errNoIPInCert
++		logger.DebugContext(ctx, "certificate has no IP addresses; DNS-over-TLS won't be advertised via DDR")
+ 	}
+ 
+-	return parsedCerts, true, err
++	return parsedCerts, true, nil
+ }
+ 
+ // parsePEMCerts parses multiple PEM-encoded certificates.
