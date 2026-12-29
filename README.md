@@ -13,7 +13,7 @@ publication to `ghcr.io/yusoofsh/adguardhome`.
 AdGuard deployment on `yusoofs-lighthouse`. It intentionally references the
 host's existing configuration, TLS directory, and environment file, runs on
 the host network so DNS and DoT bind the public address, and leaves HTTP
-ingress to the `infra` Cloudflare Tunnel. `deploy/lighthouse/adguard/hook.sh`
+ingress to the `adguard` Cloudflare Tunnel (the `tunnel` service, token in the uncommitted `tunnel.env`). `deploy/lighthouse/adguard/hook.sh`
 reloads AdGuard Home after certificate renewal.
 
 Runtime state, TLS material, and `.env` are not tracked. Copy

@@ -46,6 +46,24 @@ services:
     - ./tls:/letsencrypt
     - ./hook.sh:/app/hook.sh:ro
     pid: service:home
+  tunnel:
+    image: cloudflare/cloudflared@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
+    command: tunnel --no-autoupdate run
+    restart: unless-stopped
+    stop_grace_period: 20s
+    mem_limit: 128m
+    pids_limit: 64
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    env_file: [tunnel.env]
+    networks:
+      caddy:
+        ipv4_address: 172.19.0.14
+    logging:
+      driver: json-file
+      options: {max-size: 100k, max-file: "5"}
+
 volumes:
   work:
 
