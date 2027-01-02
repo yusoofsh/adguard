@@ -4,12 +4,12 @@
 
 FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS source
 
-ADD https://github.com/AdguardTeam/AdGuardHome/archive/e0ed031340ba2f35ea5ec0c0cad7c6706282a603.tar.gz /tmp/adguardhome-source.tar.gz
+ADD https://github.com/AdguardTeam/AdGuardHome/archive/e5cfd23606c70f368a4a1c8ed4674ee839b2db88.tar.gz /tmp/adguardhome-source.tar.gz
 # Local source patches; a hunk that no longer applies fails the build.  Alpine's
 # busybox has no patch applet, so this throwaway stage installs GNU patch.
 COPY patches/ /tmp/patches/
 RUN apk add --no-cache patch \
-	&& echo 'd8f4e878d78809259d26df8e3beb37b58d84a96b78dee40d47009ae7cf051e6d  /tmp/adguardhome-source.tar.gz' | sha256sum -c - \
+	&& echo '5886cf805649cf4b6969da8b8ab6fee3d315ed5cb079122b3bfac5c7bb611cd1  /tmp/adguardhome-source.tar.gz' | sha256sum -c - \
 	&& mkdir -p /src \
 	&& tar -xzf /tmp/adguardhome-source.tar.gz --strip-components=1 -C /src \
 	&& cd /src \
@@ -64,9 +64,9 @@ RUN set -eux; \
 	GOARM="$goarm" \
 	CGO_ENABLED=0 \
 	CHANNEL=beta \
-	VERSION=v0.0.0-dev.0+e0ed031 \
-	REVISION=e0ed031340ba2f35ea5ec0c0cad7c6706282a603 \
-	SOURCE_DATE_EPOCH=1797869359 \
+	VERSION=v0.0.0-dev.0+e5cfd23 \
+	REVISION=e5cfd23606c70f368a4a1c8ed4674ee839b2db88 \
+	SOURCE_DATE_EPOCH=1798628714 \
 	OUT=/out/AdGuardHome \
 		sh ./scripts/make/go-build.sh; \
 	go version -m /out/AdGuardHome | grep -F 'go1.28rc1'; \
@@ -77,11 +77,11 @@ RUN set -eux; \
 # source build, plus fixed OpenSSL packages.
 FROM adguard/adguardhome:edge@sha256:823b91e3a3fb88a5fba395df6b1ce9f51dfd32a155ea48e61978b4f4440e2005 AS runtime
 
-ARG SOURCE_COMMIT=e0ed031340ba2f35ea5ec0c0cad7c6706282a603
-ARG SOURCE_DATE_EPOCH=1797869359
-ARG VERSION=v0.0.0-dev.0+e0ed031
+ARG SOURCE_COMMIT=e5cfd23606c70f368a4a1c8ed4674ee839b2db88
+ARG SOURCE_DATE_EPOCH=1798628714
+ARG VERSION=v0.0.0-dev.0+e5cfd23
 
-LABEL org.opencontainers.image.created="2026-12-21T00:00:00Z" \
+LABEL org.opencontainers.image.created="2026-12-30T00:00:00Z" \
 	org.opencontainers.image.revision="${SOURCE_COMMIT}" \
 	io.yusoofsh.upstream.revision="${SOURCE_COMMIT}" \
 	org.opencontainers.image.version="${VERSION}" \

@@ -10,9 +10,9 @@ dockerfile="$root/Dockerfile"
 
 grep -F 'FROM golang:1.28rc1-alpine@sha256:f62017a298229283c5a023ccb5eb77c8d22bfd33641d24e8fcd40f969cdaf981 AS builder' "$dockerfile" >/dev/null
 grep -F 'FROM adguard/adguardhome:edge@sha256:823b91e3a3fb88a5fba395df6b1ce9f51dfd32a155ea48e61978b4f4440e2005 AS runtime' "$dockerfile" >/dev/null
-grep -F 'e0ed031340ba2f35ea5ec0c0cad7c6706282a603' "$dockerfile" >/dev/null
-grep -F 'VERSION=v0.0.0-dev.0+e0ed031' "$dockerfile" >/dev/null
-grep -F 'SOURCE_DATE_EPOCH=1797869359' "$dockerfile" >/dev/null
+grep -F 'e5cfd23606c70f368a4a1c8ed4674ee839b2db88' "$dockerfile" >/dev/null
+grep -F 'VERSION=v0.0.0-dev.0+e5cfd23' "$dockerfile" >/dev/null
+grep -F 'SOURCE_DATE_EPOCH=1798628714' "$dockerfile" >/dev/null
 grep -F 'ARG X_CRYPTO_VERSION=v0.62.0' "$dockerfile" >/dev/null
 grep -F 'ARG X_TEXT_VERSION=v0.45.0' "$dockerfile" >/dev/null
 grep -F 'golang.org/x/crypto ${X_CRYPTO_VERSION}' "$dockerfile" >/dev/null
@@ -21,7 +21,7 @@ grep -F 'qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=' "$dockerfile" >/dev/null
 grep -F 'golang.org/x/text ${X_TEXT_VERSION}' "$dockerfile" >/dev/null
 grep -F 'cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=' "$dockerfile" >/dev/null
 grep -F 'HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=' "$dockerfile" >/dev/null
-grep -F 'd8f4e878d78809259d26df8e3beb37b58d84a96b78dee40d47009ae7cf051e6d' "$dockerfile" >/dev/null
+grep -F '5886cf805649cf4b6969da8b8ab6fee3d315ed5cb079122b3bfac5c7bb611cd1' "$dockerfile" >/dev/null
 grep -F 'sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645' "$dockerfile" >/dev/null
 grep -F "libcrypto3>=3.5.10-r0" "$dockerfile" >/dev/null
 grep -F "libssl3>=3.5.10-r0" "$dockerfile" >/dev/null
